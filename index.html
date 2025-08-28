@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Dog App</title>
+  </head>
+  <body>
+    <h1>CACHORROS IMAGENS</h1>
+    <img id="my-dog" alt="Um cachorro" width="400" />
+    <button id="btn-dog" onclick="CarregarUsuarios()">Trocar cachorro</button>
+
+    <script>
+      async function CarregarUsuarios() {
+        try {
+          let response = await fetch("https://dog.ceo/api/breeds/image/random");
+          let data = await response.json();
+
+          let imgDog = document.getElementById("my-dog");
+          imgDog.src = data.message; 
+        } catch (error) {
+          console.error("Erro ao buscar os dados:", error);
+        }
+      }
+    </script>
+    <footer>
+        <p>54 981331514</p>
+        <p>Nome: Felipe souza de lima</p>
+    </footer>
+  </body>
+</html>
